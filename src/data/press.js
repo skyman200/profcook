@@ -5,7 +5,16 @@
 // 이미지: press1~8 기존, press9=한국대학신문(2026.11.12), press10=베리타스알파(2026.11.12),
 //         press11=부산일보(2026.11.12), press12=아시아경제(2026.11.12), press13=국제신문(2026.07.27)
 //         press14=부산외국어대학교 연수 현장(2026.11.13, 기사 없음 → LinkedIn 피드로 연결)
+//         press15=국제신문(2026.11.27, 부산외대 교수자 AI 활용 맞춤형 연수 보도)
 export const press = [
+  {
+    date: '2026.11.27',
+    outlet: '국제신문',
+    title: '부산외대, ‘교수자 AI 활용 맞춤형 연수’ 성료… “직접 도구 개발하며 교육 혁신”',
+    url: 'https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261127.99099008843',
+    image: 'images/press/press15.jpg',
+    tag: 'AI·교육혁신',
+  },
   {
     date: '2026.11.13',
     outlet: '부산외국어대학교 PSC',
