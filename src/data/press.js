@@ -6,7 +6,33 @@
 //         press11=부산일보(2026.11.12), press12=아시아경제(2026.11.12), press13=국제신문(2026.07.27)
 //         press14=부산외국어대학교 연수 현장(2026.11.13, 기사 없음 → LinkedIn 피드로 연결)
 //         press15=국제신문(2026.11.27, 부산외대 교수자 AI 활용 맞춤형 연수 보도 — 기사 내 특강 사진)
+//         press16~18=2026.12.11 보도 3건(부산일보·아시아경제·베리타스알파) — 세 매체가 같은
+//         동의과학대 제공 기념사진을 실어, 각 매체가 게재한 파일을 그대로(640×400 크롭) 썸네일로 썼다.
 export const press = [
+  {
+    date: '2026.12.11',
+    outlet: '부산일보',
+    title: '동의과학대 백일훈·김강훈 교수, ‘교직원을 위한 바이브 코딩’ 특강 진행',
+    url: 'https://www.busan.com/view/busan/view.php?code=2026121113563969009',
+    image: 'images/press/press16.jpg',
+    tag: 'AI·교육혁신',
+  },
+  {
+    date: '2026.12.11',
+    outlet: '아시아경제',
+    title: '"말만 하면 척척" AI가 대학 행정 프로그램 만든다…동의과학대 교수, 교직원 실습형 강연',
+    url: 'https://view.asiae.co.kr/article/2026121109271354540',
+    image: 'images/press/press17.jpg',
+    tag: 'AI·교육혁신',
+  },
+  {
+    date: '2026.12.11',
+    outlet: '베리타스알파',
+    title: '동의과학대 백일훈/김강훈 교수 전문대 교직원 대상 ‘바이브 코딩’ 공동 특강.. ‘AI로 대학 업무 자동화’',
+    url: 'https://www.veritas-a.com/news/articleView.html?idxno=642428',
+    image: 'images/press/press18.jpg',
+    tag: 'AI·교육혁신',
+  },
   {
     date: '2026.11.27',
     outlet: '국제신문',
