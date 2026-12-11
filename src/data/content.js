@@ -158,6 +158,7 @@ export const lectures = [
   { period: { ko: '2026년 7월', en: 'July 2026' }, date: '2026.07', host: { ko: '동의과학대학교 교수학습개발센터', en: 'DIT Center for Teaching & Learning' }, kind: { ko: '초청 강연', en: 'Invited lecture' } },
   { period: { ko: '2026년 7월', en: 'July 2026' }, date: '2026.07', host: { ko: '한국전문대법인협의회', en: 'Korean Assoc. of Private College Foundations' }, kind: { ko: '초청 강연', en: 'Invited lecture' } },
   { period: { ko: '2026년 11월 13일 · 교수자를 위한 AI 활용 수업 설계와 실습', en: 'Nov 13, 2026 · AI-integrated course design & hands-on for faculty' }, date: '2026.11', host: { ko: '부산외국어대학교 PSC 교수학습기술센터', en: 'BUFS PSC Center for Teaching & Learning Technology' }, kind: { ko: '초청 연수', en: 'Invited workshop' } },
+  { period: { ko: '2026년 12월 4일 · 교직원을 위한 바이브 코딩 — Claude Code로 직접 만드는 대학 업무 자동화 (백일훈 단장 공동)', en: 'Dec 4, 2026 · Vibe coding for staff — building university admin tools with Claude Code' }, date: '2026.12', host: { ko: '한국전문대학교육협의회 역량개발연수원', en: 'KCCE Center for Competency Development' }, kind: { ko: '초청 연수', en: 'Invited workshop' } },
 ]
 export const lecturesTheme = {
   ko: 'AI·자동화 기반 교육 혁신과 디지털 전환',
