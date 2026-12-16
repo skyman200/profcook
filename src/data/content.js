@@ -192,7 +192,7 @@ export const contact = {
   email: 'cdi3477@dit.ac.kr',
   label: { ko: '강의·자문 문의', en: 'LECTURES & ADVISORY' },
   note: {
-    ko: '부산 근골격계 물리치료(요통·허리디스크·근막통증) 교육과, 실제로 배포한 시스템 22종 기반 AI·교육혁신 강연. 강의·자문·협업 — 다음 무대를 문의하세요.',
+    ko: '부산 AI 강사 김강훈 — 실제로 배포한 시스템 22종 기반 AI·바이브 코딩 강연과 근골격계 물리치료 교육. AI 강의·자문·협업 — 다음 무대를 문의하세요.',
     en: 'Musculoskeletal PT education (low-back pain, disc, myofascial pain) and lectures on AI-driven education innovation built on 22 shipped systems — book the next stage.',
   },
   copy: { ko: '이메일 주소 복사', en: 'Copy email address' },
