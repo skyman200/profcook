@@ -208,9 +208,12 @@ Kanghoon Kim, Assistant Professor and Chair of the Department of Physical Therap
 <!-- ai-spokes:start -->
 ## AI 강의·가이드 (토픽 클러스터 스포크 페이지)
 
-김강훈 교수의 AI 강의에 대한 안내와 가이드 글 3편이다. 교직원·교수자 AI 연수, 바이브 코딩 강의, Claude Code 업무 자동화 주제를 다룬다.
+김강훈 교수의 AI 강의에 대한 안내와 가이드 글 6편이다. 교직원·교수자 AI 연수, 바이브 코딩 강의, Claude Code 업무 자동화, AI 채점 사례, 강의계획서 AI 점검 주제를 다룬다.
 
 - [바이브 코딩 강의란 무엇인가 — 비개발자 교직원이 업무 프로그램을 직접 만드는 법](https://skyman200.github.io/profcook/vibe-coding-lecture/) — 바이브 코딩의 정의, 실습형 강의에서 배우는 것(업무 선별법·Claude Code 활용·배포), 추천 대상과 강의 이력, FAQ 3문항.
 - [Claude Code로 대학 업무 자동화하기 — 직접 만들어 배포한 시스템 22종](https://skyman200.github.io/profcook/claude-code-automation/) — Claude Code가 채팅 방식과 다른 점, 실제로 만든 대학 업무 자동화 시스템 22종 사례, 업무 선별 기준과 시작 순서, FAQ 2문항.
 - [AI 강의 문의 — 김강훈 교수 (부산 AI 강사 · 대학 AI 교육 전문가)](https://skyman200.github.io/profcook/ai-lecture/) — 김강훈 교수의 AI 강의 주제 4가지, 강의 형식(특강·실습 과정), 주요 강의 이력, 강사 소개와 문의 방법.
+- [교직원 AI 연수 커리큘럼 — 2시간 특강부터 1일 실습 과정까지](https://skyman200.github.io/profcook/ai-training-curriculum/) — 교직원 AI 연수 3가지 구성(2시간 특강·4시간 실습·1일 과정), 각 과정에서 배우는 것과 대상 기관, FAQ 3문항.
+- [AI 채점 시스템 사례 — 물리치료 실습시험 28명 채점을 루브릭으로 보조하기](https://skyman200.github.io/profcook/ai-grading-case/) — 물리치료 실습시험 28명 채점에 루브릭 기반 AI 채점 보조를 적용한 사례, AI와 사람의 역할 분리, 다른 학과 적용 순서, FAQ 2문항.
+- [강의계획서 AI 체크 사례 — 37개 학과가 쓰는 점검 웹앱](https://skyman200.github.io/profcook/syllabus-ai-check/) — 강의계획서 AI 체크 웹앱의 동작 방식, 37개 학과로 확산된 이유, 다른 기관 적용 방법, FAQ 2문항.
 <!-- ai-spokes:end -->

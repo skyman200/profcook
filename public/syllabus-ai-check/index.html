@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>강의계획서 AI 체크 사례 — 37개 학과가 쓰는 점검 웹앱 | 김강훈 교수</title>
+<meta name="description" content="동의과학대학교 김강훈 교수가 직접 만들어 배포한 강의계획서 AI 체크 웹앱은 현재 37개 학과에서 사용 중입니다. 반복 점검은 AI가 맡고 최종 책임은 담당 교수에게 남기는 구조와 다른 기관에 적용하는 방법을 정리했습니다.">
+<meta name="keywords" content="강의계획서 AI 체크, 강의계획서 점검, 강의계획서 자동화, 대학 업무 자동화, 37개 학과, 바이브 코딩, 교직원 AI 연수, 김강훈 교수">
+<meta name="author" content="김강훈">
+<link rel="canonical" href="https://skyman200.github.io/profcook/syllabus-ai-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="김강훈 · 부산 AI 강사 · 대학 AI 교육 전문가">
+<meta property="og:title" content="강의계획서 AI 체크 사례 — 37개 학과가 쓰는 점검 웹앱">
+<meta property="og:description" content="동의과학대학교 김강훈 교수가 직접 만들어 배포한 강의계획서 AI 체크 웹앱은 현재 37개 학과에서 사용 중입니다. 반복 점검은 AI가 맡고 최종 책임은 담당 교수에게 남기는 구조와 다른 기관에 적용하는 방법을 정리했습니다.">
+<meta property="og:url" content="https://skyman200.github.io/profcook/syllabus-ai-check/">
+<meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="강의계획서 AI 체크 사례 — 37개 학과가 쓰는 점검 웹앱">
+<meta name="twitter:description" content="동의과학대학교 김강훈 교수가 직접 만들어 배포한 강의계획서 AI 체크 웹앱은 현재 37개 학과에서 사용 중입니다. 반복 점검은 AI가 맡고 최종 책임은 담당 교수에게 남기는 구조와 다른 기관에 적용하는 방법을 정리했습니다.">
+<meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg">
+<link rel="icon" href="/profcook/favicon.svg">
+<style>
+:root{color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#ecf1fa;font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:56px 22px 96px}
+a{color:#9db7ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.top{display:flex;gap:14px;align-items:center;font-size:.83rem;letter-spacing:.06em;color:#7d8798;margin-bottom:40px}
+.top a{color:#7d8798}
+.top b{color:#ecf1fa;letter-spacing:.1em}
+.mark{display:inline-block;width:14px;height:14px;flex:none;background:linear-gradient(180deg,#2f5fd0 0 8px,#c8323e 8px 14px)}
+.kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;color:#6f88c8;text-transform:uppercase}
+h1{font-size:2.0rem;line-height:1.3;letter-spacing:-.035em;margin:14px 0 26px;font-weight:700}
+h2{font-size:1.28rem;letter-spacing:-.03em;margin:44px 0 14px;padding-top:18px;border-top:1px solid rgba(236,241,250,.14);font-weight:700}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:21px}
+li{margin:0 0 9px}
+strong{color:#fff;font-weight:700}
+hr{border:0;border-top:1px solid rgba(236,241,250,.14);margin:40px 0 24px}
+.hub{margin:0 0 8px;font-size:.95rem;color:#b9c3d4}
+.faq{margin-top:12px}
+.faq section{border-top:1px solid rgba(236,241,250,.14);padding:18px 0}
+.faq h3{font-size:1.02rem;margin-bottom:8px;letter-spacing:-.02em;color:#fff}
+.faq p{color:#b9c3d4;margin:0}
+.foot{margin-top:52px;padding-top:22px;border-top:1px solid rgba(236,241,250,.14);font-size:.85rem;color:#7d8798}
+.foot b{color:#ecf1fa}
+.foot ul{list-style:none;padding:0;margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.rel{margin-top:40px;padding-top:22px;border-top:1px solid rgba(236,241,250,.14)}
+.rel .k{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:#6f88c8;margin-bottom:10px}
+.rel ul{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:8px}
+.rel li{margin:0}
+.rel a{display:block;padding:14px 16px;border:1px solid rgba(236,241,250,.16);color:#ecf1fa;font-weight:700;font-size:.98rem;letter-spacing:-.02em;line-height:1.45}
+.rel a:hover{border-color:rgba(157,183,255,.55);background:rgba(157,183,255,.06);text-decoration:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://skyman200.github.io/profcook/syllabus-ai-check/#article","headline":"강의계획서 AI 체크 사례 — 37개 학과가 쓰는 점검 웹앱","name":"강의계획서 AI 체크 사례 — 37개 학과가 쓰는 점검 웹앱","description":"동의과학대학교 김강훈 교수가 직접 만들어 배포한 강의계획서 AI 체크 웹앱은 현재 37개 학과에서 사용 중입니다. 반복 점검은 AI가 맡고 최종 책임은 담당 교수에게 남기는 구조와 다른 기관에 적용하는 방법을 정리했습니다.","inLanguage":"ko","url":"https://skyman200.github.io/profcook/syllabus-ai-check/","mainEntityOfPage":{"@type":"WebPage","@id":"https://skyman200.github.io/profcook/syllabus-ai-check/"},"author":{"@id":"https://skyman200.github.io/profcook/#person"},"publisher":{"@id":"https://skyman200.github.io/profcook/#person"},"about":{"@id":"https://skyman200.github.io/profcook/#person"},"isPartOf":{"@type":"WebPage","@id":"https://skyman200.github.io/profcook/#webpage"},"isAccessibleForFree":true,"datePublished":"2026-12-19","dateModified":"2026-12-19","image":"https://skyman200.github.io/profcook/og-bull.jpg","keywords":"강의계획서 AI 체크, 강의계획서 점검, 강의계획서 자동화, 대학 업무 자동화, 37개 학과, 바이브 코딩, 교직원 AI 연수, 김강훈 교수","articleSection":"AI 강의"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://skyman200.github.io/profcook/syllabus-ai-check/#faq","inLanguage":"ko","about":{"@id":"https://skyman200.github.io/profcook/#person"},"mainEntity":[{"@type":"Question","name":"AI 점검이 교수 판단을 대신하나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 기준 대조와 누락 표시까지가 AI의 일이고, 내용 수정과 최종 제출은 담당 교수가 합니다."}},{"@type":"Question","name":"개발자가 아닌 담당자도 이런 도구를 만들 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 바이브 코딩은 코드를 직접 쓰지 않고 AI에게 자연어로 설명해 프로그램을 만드는 방식입니다. 김강훈 교수의 연수는 이 과정을 실습으로 다룹니다."}}]}</script>
+</head>
+<body>
+<article class="wrap">
+  <div class="top"><span class="mark"></span><a href="/profcook/"><b>PROF KIMCOOK</b></a><span>AI 강의</span></div>
+  <div class="kicker">AI 강의 · 강의계획서 점검</div>
+  <h1>강의계획서 AI 체크 사례 — 37개 학과가 쓰는 점검 웹앱</h1>
+<p>강의계획서 점검은 매 학기 반복되지만, 기준에 맞춰 일일이 대조하는 데 시간이 많이 드는 일입니다. 동의과학대학교 김강훈 교수는 강의계획서를 기준에 맞춰 점검하는 웹앱을 직접 만들어 배포했고, 현재 37개 학과에서 사용 중입니다. 대학 업무 자동화 시스템 22종 중 학과 단위로 확산된 대표 사례입니다.</p>
+<h2>왜 강의계획서 점검부터 자동화했는가</h2>
+<p>좋은 자동화 후보에는 조건이 있습니다. 매 학기 반복되고, 점검 기준이 문서로 있으며, 결과를 사람이 최종 확인할 수 있는 일입니다. 강의계획서 점검은 이 세 조건을 모두 만족합니다. 담당자가 바뀌어도 기준은 그대로 남고, 점검 결과는 사람이 보고 고칠 수 있습니다.</p>
+<h2>어떻게 동작하는가</h2>
+<ol><li>강의계획서를 입력합니다.</li><li>웹앱이 정해진 기준에 맞춰 항목별로 점검합니다.</li><li>기준에 맞지 않거나 빠진 항목을 표시해 돌려줍니다.</li><li>담당 교수가 확인하고 수정한 뒤 최종 제출합니다.</li></ol>
+<p>점검의 1차 대조는 AI가 맡고, 내용의 최종 책임은 담당 교수에게 남는 구조입니다.</p>
+<h2>확산의 조건</h2>
+<p>한 학과에서 만든 도구가 37개 학과로 넓어진 데는 이유가 있습니다.</p>
+<ul><li><strong>기준이 문서로 있다</strong> — 학과가 달라도 같은 기준으로 점검할 수 있습니다.</li><li><strong>결과를 사람이 확인한다</strong> — AI 점검을 그대로 제출하는 구조가 아니라서 기관이 받아들이기 쉽습니다.</li><li><strong>작게 시작해 넓혔다</strong> — 한 곳에서 써보고 불편한 점을 고친 뒤 부서 전체로 확장했습니다.</li></ul>
+<p>김강훈 교수의 기준인 &quot;되돌릴 수 있는 일은 AI에게, 책임지는 일은 사람에게&quot;가 그대로 적용된 사례입니다.</p>
+<h2>다른 기관에 적용하려면</h2>
+<ul><li>매 학기 반복되고 기준이 문서로 있는 업무부터 고르세요. 강의계획서 점검, 설문 집계, 양식 변환이 대표적입니다.</li><li>개인정보를 다루지 않는 점검 업무부터 시작하면 보안 설계 부담이 적습니다.</li><li>한 부서에서 먼저 써보게 하고, 피드백을 받아 고친 뒤 넓히세요.</li></ul>
+<p>이 과정은 교직원 AI 연수에서 실습으로 가르치는 바이브 코딩 방식 그대로입니다. 업무를 가장 잘 아는 담당자가 AI와 대화하며 도구를 만들고, 바로 현장에 배포합니다.</p>
+<h2>자주 묻는 질문</h2>
+<div class="faq">
+<section><h3>AI 점검이 교수 판단을 대신하나요?</h3><p>아니요. 기준 대조와 누락 표시까지가 AI의 일이고, 내용 수정과 최종 제출은 담당 교수가 합니다.</p></section>
+<section><h3>개발자가 아닌 담당자도 이런 도구를 만들 수 있나요?</h3><p>네. 바이브 코딩은 코드를 직접 쓰지 않고 AI에게 자연어로 설명해 프로그램을 만드는 방식입니다. 김강훈 교수의 연수는 이 과정을 실습으로 다룹니다.</p></section>
+</div>
+<hr>
+<p class="hub">부산 AI 강사 김강훈 교수의 프로필과 시스템 목록은 <a href="https://skyman200.github.io/profcook/">김강훈 교수 소개</a>에서 확인할 수 있습니다. 강의 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+
+<div class="rel">
+  <div class="k">AI 강의 · 가이드</div>
+  <ul>
+    <li><a href="/profcook/vibe-coding-lecture/">바이브 코딩 강의란 무엇인가 — 비개발자 교직원이 업무 프로그램을 직접 만드는 법</a></li>
+    <li><a href="/profcook/claude-code-automation/">Claude Code로 대학 업무 자동화하기 — 직접 만들어 배포한 시스템 22종</a></li>
+    <li><a href="/profcook/ai-lecture/">AI 강의 문의 — 김강훈 교수 (부산 AI 강사 · 대학 AI 교육 전문가)</a></li>
+    <li><a href="/profcook/ai-training-curriculum/">교직원 AI 연수 커리큘럼 — 2시간 특강부터 1일 실습 과정까지</a></li>
+    <li><a href="/profcook/ai-grading-case/">AI 채점 시스템 사례 — 물리치료 실습시험 28명 채점을 루브릭으로 보조하기</a></li>
+  </ul>
+</div>
+
+<div class="foot">
+  <b>김강훈</b> · 동의과학대학교 물리치료과 교수·학과장 · DIT AI 허브센터 팀장<br>
+  부산 AI 강사 · 대학 AI 교육 전문가 — 바이브 코딩(Claude Code)으로 대학 업무 자동화 시스템 22종을 만들어 배포<br>
+  강의 · 자문 문의 <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a>
+  <ul>
+    <li><a href="https://skyman200.github.io/profcook/">김강훈 교수 프로필</a></li>
+    <li><a href="https://skyman200.github.io/profcook/evidence/">근거 노트</a></li>
+  </ul>
+</div>
+</article>
+</body>
+</html>

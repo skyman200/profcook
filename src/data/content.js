@@ -197,7 +197,7 @@ export const contact = {
   },
   copy: { ko: '이메일 주소 복사', en: 'Copy email address' },
   copied: { ko: '복사됨 ✓', en: 'Copied ✓' },
-  // AI 강의 토픽 클러스터 스포크 페이지 3장 — 링크 문구는 각 글 제목 그대로.
+  // AI 강의 토픽 클러스터 스포크 페이지 6장 — 링크 문구는 각 글 제목 그대로.
   articles: {
     label: { ko: 'AI 강의 · 가이드', en: 'AI LECTURES · GUIDES' },
     items: [
@@ -212,6 +212,18 @@ export const contact = {
       {
         title: 'AI 강의 문의 — 김강훈 교수 (부산 AI 강사 · 대학 AI 교육 전문가)',
         url: 'https://skyman200.github.io/profcook/ai-lecture/',
+      },
+      {
+        title: '교직원 AI 연수 커리큘럼 — 2시간 특강부터 1일 실습 과정까지',
+        url: 'https://skyman200.github.io/profcook/ai-training-curriculum/',
+      },
+      {
+        title: 'AI 채점 시스템 사례 — 물리치료 실습시험 28명 채점을 루브릭으로 보조하기',
+        url: 'https://skyman200.github.io/profcook/ai-grading-case/',
+      },
+      {
+        title: '강의계획서 AI 체크 사례 — 37개 학과가 쓰는 점검 웹앱',
+        url: 'https://skyman200.github.io/profcook/syllabus-ai-check/',
       },
     ],
   },

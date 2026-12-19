@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 채점 시스템 사례 — 물리치료 실습시험 28명 채점을 루브릭으로 보조하기 | 김강훈 교수</title>
+<meta name="description" content="동의과학대학교 김강훈 교수는 물리치료과 실습시험 28명 채점에 루브릭 기반 AI 채점 보조 시스템을 적용했습니다. AI는 항목별 1차 점검과 근거 제시, 최종 성적 확정은 교수가 한다는 역할 분리 원칙을 소개합니다.">
+<meta name="keywords" content="AI 채점, AI 채점 시스템 사례, 루브릭 채점, 실습시험 채점, 물리치료 실습시험, 대학 업무 자동화, 교직원 AI 연수, 김강훈 교수">
+<meta name="author" content="김강훈">
+<link rel="canonical" href="https://skyman200.github.io/profcook/ai-grading-case/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="김강훈 · 부산 AI 강사 · 대학 AI 교육 전문가">
+<meta property="og:title" content="AI 채점 시스템 사례 — 물리치료 실습시험 28명 채점을 루브릭으로 보조하기">
+<meta property="og:description" content="동의과학대학교 김강훈 교수는 물리치료과 실습시험 28명 채점에 루브릭 기반 AI 채점 보조 시스템을 적용했습니다. AI는 항목별 1차 점검과 근거 제시, 최종 성적 확정은 교수가 한다는 역할 분리 원칙을 소개합니다.">
+<meta property="og:url" content="https://skyman200.github.io/profcook/ai-grading-case/">
+<meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 채점 시스템 사례 — 물리치료 실습시험 28명 채점을 루브릭으로 보조하기">
+<meta name="twitter:description" content="동의과학대학교 김강훈 교수는 물리치료과 실습시험 28명 채점에 루브릭 기반 AI 채점 보조 시스템을 적용했습니다. AI는 항목별 1차 점검과 근거 제시, 최종 성적 확정은 교수가 한다는 역할 분리 원칙을 소개합니다.">
+<meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg">
+<link rel="icon" href="/profcook/favicon.svg">
+<style>
+:root{color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#ecf1fa;font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:56px 22px 96px}
+a{color:#9db7ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.top{display:flex;gap:14px;align-items:center;font-size:.83rem;letter-spacing:.06em;color:#7d8798;margin-bottom:40px}
+.top a{color:#7d8798}
+.top b{color:#ecf1fa;letter-spacing:.1em}
+.mark{display:inline-block;width:14px;height:14px;flex:none;background:linear-gradient(180deg,#2f5fd0 0 8px,#c8323e 8px 14px)}
+.kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;color:#6f88c8;text-transform:uppercase}
+h1{font-size:2.0rem;line-height:1.3;letter-spacing:-.035em;margin:14px 0 26px;font-weight:700}
+h2{font-size:1.28rem;letter-spacing:-.03em;margin:44px 0 14px;padding-top:18px;border-top:1px solid rgba(236,241,250,.14);font-weight:700}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:21px}
+li{margin:0 0 9px}
+strong{color:#fff;font-weight:700}
+hr{border:0;border-top:1px solid rgba(236,241,250,.14);margin:40px 0 24px}
+.hub{margin:0 0 8px;font-size:.95rem;color:#b9c3d4}
+.faq{margin-top:12px}
+.faq section{border-top:1px solid rgba(236,241,250,.14);padding:18px 0}
+.faq h3{font-size:1.02rem;margin-bottom:8px;letter-spacing:-.02em;color:#fff}
+.faq p{color:#b9c3d4;margin:0}
+.foot{margin-top:52px;padding-top:22px;border-top:1px solid rgba(236,241,250,.14);font-size:.85rem;color:#7d8798}
+.foot b{color:#ecf1fa}
+.foot ul{list-style:none;padding:0;margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.rel{margin-top:40px;padding-top:22px;border-top:1px solid rgba(236,241,250,.14)}
+.rel .k{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:#6f88c8;margin-bottom:10px}
+.rel ul{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:8px}
+.rel li{margin:0}
+.rel a{display:block;padding:14px 16px;border:1px solid rgba(236,241,250,.16);color:#ecf1fa;font-weight:700;font-size:.98rem;letter-spacing:-.02em;line-height:1.45}
+.rel a:hover{border-color:rgba(157,183,255,.55);background:rgba(157,183,255,.06);text-decoration:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://skyman200.github.io/profcook/ai-grading-case/#article","headline":"AI 채점 시스템 사례 — 물리치료 실습시험 28명 채점을 루브릭으로 보조하기","name":"AI 채점 시스템 사례 — 물리치료 실습시험 28명 채점을 루브릭으로 보조하기","description":"동의과학대학교 김강훈 교수는 물리치료과 실습시험 28명 채점에 루브릭 기반 AI 채점 보조 시스템을 적용했습니다. AI는 항목별 1차 점검과 근거 제시, 최종 성적 확정은 교수가 한다는 역할 분리 원칙을 소개합니다.","inLanguage":"ko","url":"https://skyman200.github.io/profcook/ai-grading-case/","mainEntityOfPage":{"@type":"WebPage","@id":"https://skyman200.github.io/profcook/ai-grading-case/"},"author":{"@id":"https://skyman200.github.io/profcook/#person"},"publisher":{"@id":"https://skyman200.github.io/profcook/#person"},"about":{"@id":"https://skyman200.github.io/profcook/#person"},"isPartOf":{"@type":"WebPage","@id":"https://skyman200.github.io/profcook/#webpage"},"isAccessibleForFree":true,"datePublished":"2026-12-19","dateModified":"2026-12-19","image":"https://skyman200.github.io/profcook/og-bull.jpg","keywords":"AI 채점, AI 채점 시스템 사례, 루브릭 채점, 실습시험 채점, 물리치료 실습시험, 대학 업무 자동화, 교직원 AI 연수, 김강훈 교수","articleSection":"AI 강의"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://skyman200.github.io/profcook/ai-grading-case/#faq","inLanguage":"ko","about":{"@id":"https://skyman200.github.io/profcook/#person"},"mainEntity":[{"@type":"Question","name":"AI가 최종 성적을 정하나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. AI는 루브릭 기준 1차 점검과 근거 제시까지만 맡고, 최종 확정은 교수가 합니다."}},{"@type":"Question","name":"루브릭이 없어도 시작할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"루브릭 작성이 첫 단계입니다. 평가 항목과 배점을 문서화하는 과정 자체가 채점 기준을 다듬는 일이 됩니다."}}]}</script>
+</head>
+<body>
+<article class="wrap">
+  <div class="top"><span class="mark"></span><a href="/profcook/"><b>PROF KIMCOOK</b></a><span>AI 강의</span></div>
+  <div class="kicker">AI 강의 · AI 채점 사례</div>
+  <h1>AI 채점 시스템 사례 — 물리치료 실습시험 28명 채점을 루브릭으로 보조하기</h1>
+<p>실습시험 채점은 기준이 있어도 사람마다, 시간대마다 흔들리기 쉬운 일입니다. 동의과학대학교 김강훈 교수는 물리치료과 실습시험 28명 채점에 루브릭(채점 기준표) 기반 AI 채점 보조 시스템을 만들어 적용했습니다. 핵심은 AI가 성적을 정하는 것이 아니라, 기준에 맞춘 1차 점검을 맡고 최종 확정은 교수가 한다는 역할 분리입니다.</p>
+<h2>왜 루브릭부터인가</h2>
+<p>AI 채점이 흔들리는 가장 큰 이유는 기준이 머릿속에만 있기 때문입니다. 먼저 평가 항목과 항목별 점수 기준을 루브릭으로 문서화하면, AI는 그 기준에 맞춰 학생 수행을 항목별로 대조할 수 있습니다. 기준이 문서로 남으니 학생에게 채점 근거를 설명하기도 쉬워집니다.</p>
+<h2>어떻게 동작하는가</h2>
+<ol><li>교수가 평가 항목과 배점을 루브릭으로 정합니다.</li><li>학생 수행 기록을 항목별로 입력합니다.</li><li>AI가 루브릭 기준으로 항목별 점수와 근거를 제시합니다.</li><li>교수가 근거를 확인하고 최종 점수를 확정합니다.</li></ol>
+<p>하루 걸리던 채점 업무를 줄인 사례로, 인스타그램에서도 소개됐습니다.</p>
+<h2>AI에게 맡기는 일과 맡기지 않는 일</h2>
+<p>김강훈 교수의 기준은 하나입니다. <strong>&quot;되돌릴 수 있는 일은 AI에게, 책임지는 일은 사람에게.&quot;</strong></p>
+<ul><li>AI에게: 항목별 1차 대조, 근거 문장 초안, 누락 항목 표시</li><li>사람에게: 최종 성적 확정, 이의신청 판단, 학생 상담</li></ul>
+<p>이 기준이 있으면 AI 채점은 무모한 자동화가 아니라, 교수의 판단을 돕는 보조 도구가 됩니다.</p>
+<h2>다른 학과·기관에 적용하려면</h2>
+<ul><li>먼저 자기 과목의 루브릭을 문서로 만드세요. 항목이 적을수록 시작이 쉽습니다.</li><li>개인정보가 들어가는 기록은 데이터 저장 위치와 접근 권한을 먼저 설계하세요.</li><li>한 과목, 한 학기부터 적용하고 학생 반응과 이의신청 양상을 확인한 뒤 넓히세요.</li></ul>
+<p>이 사례는 김강훈 교수가 직접 만들어 배포한 대학 업무 자동화 시스템 22종 중 하나이며, 교직원 연수에서 실습 소재로도 다룹니다.</p>
+<h2>자주 묻는 질문</h2>
+<div class="faq">
+<section><h3>AI가 최종 성적을 정하나요?</h3><p>아니요. AI는 루브릭 기준 1차 점검과 근거 제시까지만 맡고, 최종 확정은 교수가 합니다.</p></section>
+<section><h3>루브릭이 없어도 시작할 수 있나요?</h3><p>루브릭 작성이 첫 단계입니다. 평가 항목과 배점을 문서화하는 과정 자체가 채점 기준을 다듬는 일이 됩니다.</p></section>
+</div>
+<hr>
+<p class="hub">부산 AI 강사 김강훈 교수의 프로필과 시스템 목록은 <a href="https://skyman200.github.io/profcook/">김강훈 교수 소개</a>에서 확인할 수 있습니다. 강의 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+
+<div class="rel">
+  <div class="k">AI 강의 · 가이드</div>
+  <ul>
+    <li><a href="/profcook/vibe-coding-lecture/">바이브 코딩 강의란 무엇인가 — 비개발자 교직원이 업무 프로그램을 직접 만드는 법</a></li>
+    <li><a href="/profcook/claude-code-automation/">Claude Code로 대학 업무 자동화하기 — 직접 만들어 배포한 시스템 22종</a></li>
+    <li><a href="/profcook/ai-lecture/">AI 강의 문의 — 김강훈 교수 (부산 AI 강사 · 대학 AI 교육 전문가)</a></li>
+    <li><a href="/profcook/ai-training-curriculum/">교직원 AI 연수 커리큘럼 — 2시간 특강부터 1일 실습 과정까지</a></li>
+    <li><a href="/profcook/syllabus-ai-check/">강의계획서 AI 체크 사례 — 37개 학과가 쓰는 점검 웹앱</a></li>
+  </ul>
+</div>
+
+<div class="foot">
+  <b>김강훈</b> · 동의과학대학교 물리치료과 교수·학과장 · DIT AI 허브센터 팀장<br>
+  부산 AI 강사 · 대학 AI 교육 전문가 — 바이브 코딩(Claude Code)으로 대학 업무 자동화 시스템 22종을 만들어 배포<br>
+  강의 · 자문 문의 <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a>
+  <ul>
+    <li><a href="https://skyman200.github.io/profcook/">김강훈 교수 프로필</a></li>
+    <li><a href="https://skyman200.github.io/profcook/evidence/">근거 노트</a></li>
+  </ul>
+</div>
+</article>
+</body>
+</html>
