@@ -10,8 +10,10 @@ export default function Instagram({ data }) {
   const { L, lang } = useLocale()
   // 라이브 연동 — /api/instagram(Graph API, IG_ACCESS_TOKEN 설정 시)에서 최신 게시물을
   // 받아오고, 토큰 미설정·실패 시 번들 데이터 유지.
+  // GitHub Pages 정적 배포에는 /api 백엔드가 없으므로 404 요청을 보내지 않고 번들 데이터를 그대로 쓴다.
   const [items, setItems] = useState(data.items)
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) return
     let alive = true
     fetch('/api/instagram')
       .then((r) => (r.ok ? r.json() : null))

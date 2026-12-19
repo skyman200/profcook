@@ -26,6 +26,10 @@ const AUTHOR = {
   email: 'cdi3477@dit.ac.kr',
 }
 
+// 전환 링크 — 클러스터 A 스포크(강의 안내)와 신청서 루트 사이트의 전용 페이지
+const LECTURES_URL = 'https://skyman200.github.io/ai/lectures/'
+const APPLY_URL = 'https://skyman200.github.io/apply/'
+
 const CSS = `
 :root{color-scheme:dark}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -84,10 +88,12 @@ function footer(sp) {
 <div class="foot">
   <b>${esc(AUTHOR.name)}</b> · ${esc(sp.authorTitle || AUTHOR.jobTitle)}<br>
   ${esc(tagline)}<br>
-  강의 · 자문 문의 <a href="mailto:${esc(AUTHOR.email)}">${esc(AUTHOR.email)}</a>
+  강의 · 자문 문의 <a href="mailto:${esc(AUTHOR.email)}">${esc(AUTHOR.email)}</a><br>
+  <a href="${LECTURES_URL}">AI 특강·대학 AX 연수 프로그램</a> · <a href="${APPLY_URL}">상담·프로젝트 신청서</a>
   <ul>
     <li><a href="${SITE}/">김강훈 교수 프로필</a></li>
     <li><a href="${SITE}/evidence/">근거 노트</a></li>
+    <li><a href="${SITE}/low-back-pain-evidence/">허리통증 근거 허브</a></li>
   </ul>
 </div>`
 }
@@ -169,7 +175,7 @@ function renderArticle(sp) {
   return { html: out, faq }
 }
 
-function articleLd(sp, url, faq) {
+function articleLd(sp, url, faq, kind = 'spoke') {
   const ld = [
     {
       '@context': 'https://schema.org',
@@ -207,13 +213,36 @@ function articleLd(sp, url, faq) {
       })),
     })
   }
+  // BreadcrumbList — 홈 › AI 강의 / 허리통증 근거 › 현재 글
+  const crumbs =
+    kind === 'hub'
+      ? [
+          { name: '홈', item: `${SITE}/` },
+          { name: sp.sectionLabel || '허리통증 근거', item: url },
+        ]
+      : [
+          { name: '홈', item: `${SITE}/` },
+          { name: sp.sectionLabel || 'AI 강의', item: LECTURES_URL },
+          { name: sp.title, item: url },
+        ]
+  ld.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      item: c.item,
+    })),
+  })
   return ld
 }
 
 function page(sp, kind = 'spoke') {
   const url = kind === 'hub' ? hubUrlOf(sp) : urlOf(sp)
   const { html: bodyHtml, faq } = renderArticle(sp)
-  const lds = articleLd(sp, url, faq)
+  const lds = articleLd(sp, url, faq, kind)
   return `<!doctype html>
 <html lang="ko">
 <head>

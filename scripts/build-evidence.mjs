@@ -85,6 +85,7 @@ const footer = `
   <ul>
     <li><a href="${BASE}/">프로필</a></li>
     <li><a href="${BASE}/evidence/">근거 노트 전체</a></li>
+    <li><a href="${BASE}/low-back-pain-evidence/">허리통증 근거 허브</a></li>
     <li><a href="${esc(A.orcid)}">ORCID</a></li>
     <li><a href="${esc(A.scholar)}">Google Scholar</a></li>
     <li><a href="${esc(A.instagram)}">Instagram</a></li>
@@ -269,6 +270,7 @@ function indexPage() {
   <h1>근거 노트</h1>
   <p class="lead">근골격계 물리치료와 운동과학 분야의 최신 논문을 읽고, 임상에서 쓸 수 있는 형태로 정리합니다.
   수치는 원문에서 확인한 것만 씁니다. 전문에 접근하지 못한 경우에는 그 사실을 본문에 밝힙니다.</p>
+  <p>요통·허리디스크 관련 연구를 주제별로 모아 읽는 <a href="${BASE}/low-back-pain-evidence/">허리통증 근거 허브</a>도 함께 볼 수 있습니다.</p>
   <ul class="idx">${list}</ul>
   ${footer}
 </main>
