@@ -197,6 +197,24 @@ export const contact = {
   },
   copy: { ko: '이메일 주소 복사', en: 'Copy email address' },
   copied: { ko: '복사됨 ✓', en: 'Copied ✓' },
+  // AI 강의 토픽 클러스터 스포크 페이지 3장 — 링크 문구는 각 글 제목 그대로.
+  articles: {
+    label: { ko: 'AI 강의 · 가이드', en: 'AI LECTURES · GUIDES' },
+    items: [
+      {
+        title: '바이브 코딩 강의란 무엇인가 — 비개발자 교직원이 업무 프로그램을 직접 만드는 법',
+        url: 'https://skyman200.github.io/profcook/vibe-coding-lecture/',
+      },
+      {
+        title: 'Claude Code로 대학 업무 자동화하기 — 직접 만들어 배포한 시스템 22종',
+        url: 'https://skyman200.github.io/profcook/claude-code-automation/',
+      },
+      {
+        title: 'AI 강의 문의 — 김강훈 교수 (부산 AI 강사 · 대학 AI 교육 전문가)',
+        url: 'https://skyman200.github.io/profcook/ai-lecture/',
+      },
+    ],
+  },
   affiliationsLabel: { ko: '소속 · 연계', en: 'AFFILIATIONS' },
   affiliations: [
     {

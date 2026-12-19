@@ -28,6 +28,7 @@ const { notes2: evNotes2 } = await import(resolve(root, 'scripts/evidence-data-2
 const { notes3: evNotes3 } = await import(resolve(root, 'scripts/evidence-data-3.mjs'))
 const evidenceNotes = [...evNotes1, ...evNotes2, ...evNotes3].sort((a, b) => (a.date < b.date ? 1 : -1))
 const { faqLd, faqEnLd } = await import(resolve(root, 'src/lib/jsonld.js'))
+const { spokes, urlOf } = await import(resolve(root, 'scripts/spokes-data.mjs'))
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -53,6 +54,8 @@ const faqList = faqLd.mainEntity
   .map((q) => `<section><h3>${esc(q.name)}</h3><p>${esc(q.acceptedAnswer.text)}</p></section>`)
   .join('')
 const certsList = certs.map((c) => `<li>${esc(c.date)} — <strong>${esc(c.course)}</strong> (${esc(ko(c.level))}), ${esc(certsMeta.issuer)}${c.hours ? ` · ${c.hours}h` : ''}</li>`).join('')
+// AI 강의 토픽 클러스터 스포크 페이지 3장 — 링크 문구는 각 글 제목 그대로.
+const spokeList = spokes.map((s) => `<li><a href="${esc(urlOf(s))}">${esc(s.title)}</a> — ${esc(s.summary)}</li>`).join('')
 
 // 사람이 읽는 순서: 정체성 → 전문분야 → 경력 → 시스템 → 강연 → 채널
 const staticHtml = `
@@ -83,6 +86,8 @@ const staticHtml = `
         <ul>${proj}${sys}</ul>
         <h3>분야</h3>
         <ul>${chap}</ul>
+        <h3>AI 강의 · 가이드</h3>
+        <ul>${spokeList}</ul>
       </section>
 
       <section>

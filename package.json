@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build-evidence.mjs && vite build && node scripts/prerender-seo.mjs",
+    "build": "node scripts/build-evidence.mjs && node scripts/build-spokes.mjs && vite build && node scripts/prerender-seo.mjs",
+    "build:spokes": "node scripts/build-spokes.mjs",
     "build:raw": "vite build",
     "preview": "vite preview --port 4173",
     "build:evidence": "node scripts/build-evidence.mjs"

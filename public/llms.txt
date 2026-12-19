@@ -204,3 +204,13 @@ Kanghoon Kim, Assistant Professor and Chair of the Department of Physical Therap
 - [운동 후 회복 영양 전략 — 짧은 회복 구간에서 무엇이 실제로 작동하는가](https://skyman200.github.io/profcook/evidence/post-exercise-recovery-nutrition/) — Sports Medicine, DOI 10.1007/s40279-025-02213-6
 - [근력운동 처방 변수 중 실제로 결과를 바꾼 것 — ACSM 2026 포지션 스탠드](https://skyman200.github.io/profcook/evidence/resistance-training-position-stand/) — Medicine & Science in Sports & Exercise, DOI 10.1249/MSS.0000000000003897
 <!-- evidence-notes:end -->
+
+<!-- ai-spokes:start -->
+## AI 강의·가이드 (토픽 클러스터 스포크 페이지)
+
+김강훈 교수의 AI 강의에 대한 안내와 가이드 글 3편이다. 교직원·교수자 AI 연수, 바이브 코딩 강의, Claude Code 업무 자동화 주제를 다룬다.
+
+- [바이브 코딩 강의란 무엇인가 — 비개발자 교직원이 업무 프로그램을 직접 만드는 법](https://skyman200.github.io/profcook/vibe-coding-lecture/) — 바이브 코딩의 정의, 실습형 강의에서 배우는 것(업무 선별법·Claude Code 활용·배포), 추천 대상과 강의 이력, FAQ 3문항.
+- [Claude Code로 대학 업무 자동화하기 — 직접 만들어 배포한 시스템 22종](https://skyman200.github.io/profcook/claude-code-automation/) — Claude Code가 채팅 방식과 다른 점, 실제로 만든 대학 업무 자동화 시스템 22종 사례, 업무 선별 기준과 시작 순서, FAQ 2문항.
+- [AI 강의 문의 — 김강훈 교수 (부산 AI 강사 · 대학 AI 교육 전문가)](https://skyman200.github.io/profcook/ai-lecture/) — 김강훈 교수의 AI 강의 주제 4가지, 강의 형식(특강·실습 과정), 주요 강의 이력, 강사 소개와 문의 방법.
+<!-- ai-spokes:end -->
