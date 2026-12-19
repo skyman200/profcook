@@ -1,4 +1,4 @@
-// AI 강의 토픽 클러스터 — 스포크 정적 페이지 6장 생성기.
+// 토픽 클러스터 — 스포크 정적 페이지 6장(AI 강의) + 허브 1장(허리통증 근거) 생성기.
 //
 // 왜 public/ 에 직접 쓰는가: 이 저장소의 React SPA는 라우팅이 없는 한 장짜리다.
 // public/ 은 빌드 시 그대로 사이트 루트(/profcook/...)로 복사되므로,
@@ -11,7 +11,7 @@
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
-import { SITE, BASE, PERSON_ID, DATE, spokes, urlOf } from './spokes-data.mjs'
+import { SITE, BASE, PERSON_ID, DATE, spokes, urlOf, hubs, hubUrlOf } from './spokes-data.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = resolve(__dirname, '..')
@@ -40,6 +40,7 @@ a:hover{text-decoration:underline}
 .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;color:#6f88c8;text-transform:uppercase}
 h1{font-size:2.0rem;line-height:1.3;letter-spacing:-.035em;margin:14px 0 26px;font-weight:700}
 h2{font-size:1.28rem;letter-spacing:-.03em;margin:44px 0 14px;padding-top:18px;border-top:1px solid rgba(236,241,250,.14);font-weight:700}
+h3{font-size:1.08rem;letter-spacing:-.02em;margin:26px 0 8px;font-weight:700;color:#fff}
 p{margin:0 0 14px}
 ul,ol{margin:0 0 14px;padding-left:21px}
 li{margin:0 0 9px}
@@ -61,21 +62,28 @@ hr{border:0;border-top:1px solid rgba(236,241,250,.14);margin:40px 0 24px}
 .rel a:hover{border-color:rgba(157,183,255,.55);background:rgba(157,183,255,.06);text-decoration:none}
 `
 
-const header = `<div class="top"><span class="mark"></span><a href="${BASE}/"><b>PROF KIMCOOK</b></a><span>AI 강의</span></div>`
+const header = (label = 'AI 강의') => `<div class="top"><span class="mark"></span><a href="${BASE}/"><b>PROF KIMCOOK</b></a><span>${esc(label)}</span></div>`
 
+// 스포크: 같은 클러스터의 다른 스포크를 안내. 허브: relLinks 로 관련 페이지를 안내.
 function footer(sp) {
   const others = spokes.filter((s) => s.slug !== sp.slug)
+  const relKicker = sp.relKicker || 'AI 강의 · 가이드'
+  const relItems = sp.relLinks
+    ? sp.relLinks.map((o) => `<li><a href="${esc(o.url)}">${esc(o.title)}</a></li>`).join('\n    ')
+    : others.map((o) => `<li><a href="${BASE}/${o.slug}/">${esc(o.title)}</a></li>`).join('\n    ')
+  const tagline =
+    sp.footerTagline || '부산 AI 강사 · 대학 AI 교육 전문가 — 바이브 코딩(Claude Code)으로 대학 업무 자동화 시스템 22종을 만들어 배포'
   return `
 <div class="rel">
-  <div class="k">AI 강의 · 가이드</div>
+  <div class="k">${esc(relKicker)}</div>
   <ul>
-    ${others.map((o) => `<li><a href="${BASE}/${o.slug}/">${esc(o.title)}</a></li>`).join('\n    ')}
+    ${relItems}
   </ul>
 </div>
 
 <div class="foot">
-  <b>${esc(AUTHOR.name)}</b> · ${esc(AUTHOR.jobTitle)}<br>
-  부산 AI 강사 · 대학 AI 교육 전문가 — 바이브 코딩(Claude Code)으로 대학 업무 자동화 시스템 22종을 만들어 배포<br>
+  <b>${esc(AUTHOR.name)}</b> · ${esc(sp.authorTitle || AUTHOR.jobTitle)}<br>
+  ${esc(tagline)}<br>
   강의 · 자문 문의 <a href="mailto:${esc(AUTHOR.email)}">${esc(AUTHOR.email)}</a>
   <ul>
     <li><a href="${SITE}/">김강훈 교수 프로필</a></li>
@@ -106,6 +114,7 @@ function parseBlocks(md) {
     const line = lines[i]
     if (!line.trim()) { i++; continue }
     if (line.startsWith('## ')) { blocks.push({ type: 'h2', text: line.slice(3).trim() }); i++; continue }
+    if (line.startsWith('### ')) { blocks.push({ type: 'h3', text: line.slice(4).trim() }); i++; continue }
     if (line.trim() === '---') { blocks.push({ type: 'hr' }); i++; continue }
     if (/^\d+\.\s/.test(line)) {
       const items = []
@@ -118,7 +127,7 @@ function parseBlocks(md) {
       blocks.push({ type: 'ul', items }); continue
     }
     const para = []
-    while (i < lines.length && lines[i].trim() && !lines[i].startsWith('## ') && !/^\d+\.\s/.test(lines[i]) && !/^-\s/.test(lines[i]) && lines[i].trim() !== '---') {
+    while (i < lines.length && lines[i].trim() && !lines[i].startsWith('## ') && !lines[i].startsWith('### ') && !/^\d+\.\s/.test(lines[i]) && !/^-\s/.test(lines[i]) && lines[i].trim() !== '---') {
       para.push(lines[i].trim()); i++
     }
     blocks.push({ type: 'p', text: para.join('\n') })
@@ -138,6 +147,7 @@ function renderArticle(sp) {
       if (inFaq) out += `<div class="faq">\n`
       continue
     }
+    if (b.type === 'h3') { out += `<h3>${esc(b.text)}</h3>\n`; continue }
     if (b.type === 'hr') { if (inFaq) { out += `</div>\n`; inFaq = false } out += `<hr>\n`; continue }
     if (inFaq) {
       // FAQ 문단은 "**질문**\n답변" 두 줄 구조다.
@@ -180,7 +190,7 @@ function articleLd(sp, url, faq) {
       dateModified: DATE,
       image: `${SITE}/og-bull.jpg`,
       keywords: sp.keywords.join(', '),
-      articleSection: 'AI 강의',
+      articleSection: sp.articleSection || 'AI 강의',
     },
   ]
   if (faq.length) {
@@ -200,8 +210,8 @@ function articleLd(sp, url, faq) {
   return ld
 }
 
-function page(sp) {
-  const url = urlOf(sp)
+function page(sp, kind = 'spoke') {
+  const url = kind === 'hub' ? hubUrlOf(sp) : urlOf(sp)
   const { html: bodyHtml, faq } = renderArticle(sp)
   const lds = articleLd(sp, url, faq)
   return `<!doctype html>
@@ -231,7 +241,7 @@ ${lds.map((l) => `<script type="application/ld+json">${JSON.stringify(l)}</scrip
 </head>
 <body>
 <article class="wrap">
-  ${header}
+  ${header(sp.sectionLabel)}
   <div class="kicker">${esc(sp.kicker)}</div>
   <h1>${esc(sp.title)}</h1>
 ${bodyHtml}${footer(sp)}
@@ -247,37 +257,43 @@ for (const sp of spokes) {
   mkdirSync(d, { recursive: true })
   writeFileSync(resolve(d, 'index.html'), page(sp))
 }
+for (const h of hubs) {
+  const d = resolve(root, 'public', h.slug)
+  mkdirSync(d, { recursive: true })
+  writeFileSync(resolve(d, 'index.html'), page(h, 'hub'))
+}
 
-// ── sitemap.xml: 3개 URL 추가 (build-evidence.mjs 가 먼저 새로 쓴다) ──
+// ── sitemap.xml: 스포크 6개 + 허브 1개 URL 추가 (build-evidence.mjs 가 먼저 새로 쓴다) ──
 const smPath = resolve(root, 'public/sitemap.xml')
 let sm = readFileSync(smPath, 'utf8')
 const SM_S = '<!-- ai-spokes:start -->'
 const SM_E = '<!-- ai-spokes:end -->'
-const smBlock = `${SM_S}
-${spokes
-  .map(
-    (sp) => `  <url>
-    <loc>${urlOf(sp)}</loc>
+const HG_S = '<!-- topic-hubs:start -->'
+const HG_E = '<!-- topic-hubs:end -->'
+const smUrl = (loc) => `  <url>
+    <loc>${loc}</loc>
     <lastmod>${DATE}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>`,
-  )
-  .join('\n')}
-  ${SM_E}
-</urlset>`
-if (sm.includes(SM_S)) {
-  sm = sm.replace(new RegExp(`${SM_S}[\\s\\S]*?</urlset>`), smBlock)
-} else {
-  sm = sm.replace('</urlset>', smBlock)
-}
+  </url>`
+const smBlock = `${SM_S}
+${spokes.map((sp) => smUrl(urlOf(sp))).join('\n')}
+  ${SM_E}`
+const hubSmBlock = `${HG_S}
+${hubs.map((h) => smUrl(hubUrlOf(h))).join('\n')}
+  ${HG_E}`
+// 기존 블록(있으면)을 걷어낸 뒤 </urlset> 앞에 다시 넣는다 — 반복 실행해도 중복되지 않는다.
+sm = sm.replace(new RegExp(`${SM_S}[\\s\\S]*?${SM_E}`), '').replace(new RegExp(`${HG_S}[\\s\\S]*?${HG_E}`), '')
+sm = sm.replace('</urlset>', `${smBlock}\n${hubSmBlock}\n</urlset>`)
 writeFileSync(smPath, sm)
 
-// ── llms.txt: 3개 페이지 링크 + 한 줄 설명 ──
+// ── llms.txt: 스포크 6개 + 허브 1개 링크 + 한 줄 설명 ──
 const llmsPath = resolve(root, 'public/llms.txt')
 let llms = readFileSync(llmsPath, 'utf8')
 const LL_S = '<!-- ai-spokes:start -->'
 const LL_E = '<!-- ai-spokes:end -->'
+const HL_S = '<!-- topic-hubs:start -->'
+const HL_E = '<!-- topic-hubs:end -->'
 const llBlock = `${LL_S}
 ## AI 강의·가이드 (토픽 클러스터 스포크 페이지)
 
@@ -285,13 +301,22 @@ const llBlock = `${LL_S}
 
 ${spokes.map((sp) => `- [${sp.title}](${urlOf(sp)}) — ${sp.summary}`).join('\n')}
 ${LL_E}`
+const hlBlock = `${HL_S}
+## 허리통증 근거 (토픽 클러스터 B 허브)
+
+김강훈 교수가 허리·골반 시리즈로 요통 관련 연구 73편 이상을 주제별로 모아 읽는 허브다. 통증교육과 운동, 코어 운동과 전기치료, 균형과 햄스트링, 고관절과 허리 주제를 다룬다.
+
+${hubs.map((h) => `- [${h.title}](${hubUrlOf(h)}) — ${h.summary}`).join('\n')}
+${HL_E}`
 if (llms.includes(LL_S)) {
   llms = llms.replace(new RegExp(`${LL_S}[\\s\\S]*?${LL_E}`), llBlock)
 } else {
   llms = llms.trimEnd() + '\n\n' + llBlock + '\n'
 }
+llms = llms.replace(new RegExp(`${HL_S}[\\s\\S]*?${HL_E}`), '').trimEnd() + '\n\n' + hlBlock + '\n'
 writeFileSync(llmsPath, llms)
 
 console.log(`✔ AI spokes: ${spokes.length} pages — ${spokes.map((s) => `/${s.slug}/`).join(', ')}`)
-console.log(`✔ sitemap.xml: +${spokes.length} urls`)
-console.log(`✔ llms.txt: AI spokes block updated`)
+console.log(`✔ topic hub: ${hubs.length} page — ${hubs.map((h) => `/${h.slug}/`).join(', ')}`)
+console.log(`✔ sitemap.xml: +${spokes.length + hubs.length} urls`)
+console.log(`✔ llms.txt: AI spokes + topic hubs blocks updated`)

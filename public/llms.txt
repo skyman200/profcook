@@ -217,3 +217,11 @@ Kanghoon Kim, Assistant Professor and Chair of the Department of Physical Therap
 - [AI 채점 시스템 사례 — 물리치료 실습시험 28명 채점을 루브릭으로 보조하기](https://skyman200.github.io/profcook/ai-grading-case/) — 물리치료 실습시험 28명 채점에 루브릭 기반 AI 채점 보조를 적용한 사례, AI와 사람의 역할 분리, 다른 학과 적용 순서, FAQ 2문항.
 - [강의계획서 AI 체크 사례 — 37개 학과가 쓰는 점검 웹앱](https://skyman200.github.io/profcook/syllabus-ai-check/) — 강의계획서 AI 체크 웹앱의 동작 방식, 37개 학과로 확산된 이유, 다른 기관 적용 방법, FAQ 2문항.
 <!-- ai-spokes:end -->
+
+<!-- topic-hubs:start -->
+## 허리통증 근거 (토픽 클러스터 B 허브)
+
+김강훈 교수가 허리·골반 시리즈로 요통 관련 연구 73편 이상을 주제별로 모아 읽는 허브다. 통증교육과 운동, 코어 운동과 전기치료, 균형과 햄스트링, 고관절과 허리 주제를 다룬다.
+
+- [허리통증 근거 읽기 — 논문으로 보는 요통·허리디스크 운동과 치료](https://skyman200.github.io/profcook/low-back-pain-evidence/) — 요통 연구 73편 이상을 주제별로 모은 허리통증 근거 허브 — 왜 근거를 읽어야 하는지, 주제별 근거(통증교육과 운동·코어 운동과 전기치료·균형과 햄스트링·고관절과 허리), 시리즈 읽는 법, 저자 소개, FAQ 3문항.
+<!-- topic-hubs:end -->

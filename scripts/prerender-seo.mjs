@@ -28,7 +28,7 @@ const { notes2: evNotes2 } = await import(resolve(root, 'scripts/evidence-data-2
 const { notes3: evNotes3 } = await import(resolve(root, 'scripts/evidence-data-3.mjs'))
 const evidenceNotes = [...evNotes1, ...evNotes2, ...evNotes3].sort((a, b) => (a.date < b.date ? 1 : -1))
 const { faqLd, faqEnLd } = await import(resolve(root, 'src/lib/jsonld.js'))
-const { spokes, urlOf } = await import(resolve(root, 'scripts/spokes-data.mjs'))
+const { spokes, urlOf, hubs, hubUrlOf } = await import(resolve(root, 'scripts/spokes-data.mjs'))
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -56,6 +56,8 @@ const faqList = faqLd.mainEntity
 const certsList = certs.map((c) => `<li>${esc(c.date)} — <strong>${esc(c.course)}</strong> (${esc(ko(c.level))}), ${esc(certsMeta.issuer)}${c.hours ? ` · ${c.hours}h` : ''}</li>`).join('')
 // AI 강의 토픽 클러스터 스포크 페이지 3장 — 링크 문구는 각 글 제목 그대로.
 const spokeList = spokes.map((s) => `<li><a href="${esc(urlOf(s))}">${esc(s.title)}</a> — ${esc(s.summary)}</li>`).join('')
+// 토픽 클러스터 B 허리통증 근거 허브 — 링크 문구는 "허리통증 근거 읽기".
+const hubList = hubs.map((h) => `<li><a href="${esc(hubUrlOf(h))}">${esc(h.linkText || h.title)}</a> — ${esc(h.summary)}</li>`).join('')
 
 // 사람이 읽는 순서: 정체성 → 전문분야 → 경력 → 시스템 → 강연 → 채널
 const staticHtml = `
@@ -77,6 +79,8 @@ const staticHtml = `
         <p>부산 동의과학대학교 물리치료과 김강훈 교수는 요통, 허리디스크, 디스크성 통증, 근막통증에 대한 도수치료와 임상운동학, 척추 안정화 운동을 가르치는 근골격계 물리치료 교육자입니다. DNS(Dynamic Neuromuscular Stabilization, Prague School)를 수료했고 필라테스 기반 재활, 스포츠 물리치료(평창 동계올림픽 의무요원, 트레일러닝 피지오부스)와 러닝 바이오메카닉스 경험이 있습니다.</p>
         <h3>좋은 물리치료의 원칙</h3>
         <ul>${prin}</ul>
+        <h3>허리통증 근거 허브</h3>
+        <ul>${hubList}</ul>
       </section>
 
       <section>

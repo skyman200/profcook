@@ -227,6 +227,16 @@ export const contact = {
       },
     ],
   },
+  // 허리통증 근거 허브 (토픽 클러스터 B) — 링크 문구는 요청 그대로 "허리통증 근거 읽기".
+  hubs: {
+    label: { ko: '허리통증 · 근거', en: 'LOW BACK PAIN · EVIDENCE' },
+    items: [
+      {
+        title: '허리통증 근거 읽기',
+        url: 'https://skyman200.github.io/profcook/low-back-pain-evidence/',
+      },
+    ],
+  },
   affiliationsLabel: { ko: '소속 · 연계', en: 'AFFILIATIONS' },
   affiliations: [
     {
