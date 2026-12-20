@@ -1,4 +1,4 @@
-// 토픽 클러스터 — 스포크 정적 페이지 6장(AI 강의) + 허브 1장(허리통증 근거) 생성기.
+// 토픽 클러스터 — 스포크 정적 페이지 6장(AI 강의) + 허브 1장(허리통증 근거) + 클러스터 B 스포크(pain-education-exercise) 생성기.
 //
 // 왜 public/ 에 직접 쓰는가: 이 저장소의 React SPA는 라우팅이 없는 한 장짜리다.
 // public/ 은 빌드 시 그대로 사이트 루트(/profcook/...)로 복사되므로,
@@ -11,7 +11,7 @@
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
-import { SITE, BASE, PERSON_ID, DATE, spokes, urlOf, hubs, hubUrlOf } from './spokes-data.mjs'
+import { SITE, BASE, PERSON_ID, DATE, spokes, spokesB, urlOf, hubs, hubUrlOf } from './spokes-data.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = resolve(__dirname, '..')
@@ -108,7 +108,12 @@ function inline(s) {
   t = esc(t)
   t = t.replace(/https?:\/\/[^\s<>"'\u0000]+/g, (u) => `<a href="${u}">${u}</a>`)
   t = t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, (m) => `<a href="mailto:${m}">${m}</a>`)
-  t = t.replace(/\u0000(\d+)\u0000/g, (_, i) => tokens[+i])
+  // 토큰 안에 토큰이 들어 있을 수 있다(예: 링크를 굵게 감싼 경우). 더 이상 토큰이 남지 않을 때까지 펼친다.
+  let prev
+  do {
+    prev = t
+    t = t.replace(/\u0000(\d+)\u0000/g, (_, i) => tokens[+i])
+  } while (t !== prev)
   return t
 }
 
@@ -192,8 +197,8 @@ function articleLd(sp, url, faq, kind = 'spoke') {
       about: { '@id': PERSON_ID },
       isPartOf: { '@type': 'WebPage', '@id': `${SITE}/#webpage` },
       isAccessibleForFree: true,
-      datePublished: DATE,
-      dateModified: DATE,
+      datePublished: sp.date || DATE,
+      dateModified: sp.date || DATE,
       image: `${SITE}/og-bull.jpg`,
       keywords: sp.keywords.join(', '),
       articleSection: sp.articleSection || 'AI 강의',
@@ -222,7 +227,10 @@ function articleLd(sp, url, faq, kind = 'spoke') {
         ]
       : [
           { name: '홈', item: `${SITE}/` },
-          { name: sp.sectionLabel || 'AI 강의', item: LECTURES_URL },
+          // 클러스터 B 스포크는 중간 단계가 강의 페이지가 아니라 허리통증 근거 허브다.
+          sp.hubCrumb
+            ? { name: sp.hubCrumb.name, item: sp.hubCrumb.item }
+            : { name: sp.sectionLabel || 'AI 강의', item: LECTURES_URL },
           { name: sp.title, item: url },
         ]
   ld.push({
@@ -281,7 +289,7 @@ ${bodyHtml}${footer(sp)}
 }
 
 // ── 쓰기: public/<slug>/index.html ──
-for (const sp of spokes) {
+for (const sp of [...spokes, ...spokesB]) {
   const d = resolve(root, 'public', sp.slug)
   mkdirSync(d, { recursive: true })
   writeFileSync(resolve(d, 'index.html'), page(sp))
@@ -292,16 +300,18 @@ for (const h of hubs) {
   writeFileSync(resolve(d, 'index.html'), page(h, 'hub'))
 }
 
-// ── sitemap.xml: 스포크 6개 + 허브 1개 URL 추가 (build-evidence.mjs 가 먼저 새로 쓴다) ──
+// ── sitemap.xml: AI 스포크 6개 + 허리통증 허브 1개 + 클러스터 B 스포크 URL 추가 (build-evidence.mjs 가 먼저 새로 쓴다) ──
 const smPath = resolve(root, 'public/sitemap.xml')
 let sm = readFileSync(smPath, 'utf8')
 const SM_S = '<!-- ai-spokes:start -->'
 const SM_E = '<!-- ai-spokes:end -->'
 const HG_S = '<!-- topic-hubs:start -->'
 const HG_E = '<!-- topic-hubs:end -->'
-const smUrl = (loc) => `  <url>
+const TB_S = '<!-- topic-spokes:start -->'
+const TB_E = '<!-- topic-spokes:end -->'
+const smUrl = (loc, mod = DATE) => `  <url>
     <loc>${loc}</loc>
-    <lastmod>${DATE}</lastmod>
+    <lastmod>${mod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>`
@@ -311,18 +321,25 @@ ${spokes.map((sp) => smUrl(urlOf(sp))).join('\n')}
 const hubSmBlock = `${HG_S}
 ${hubs.map((h) => smUrl(hubUrlOf(h))).join('\n')}
   ${HG_E}`
+const spokeBSmBlock = `${TB_S}
+${spokesB.map((sp) => smUrl(urlOf(sp), sp.date || DATE)).join('\n')}
+  ${TB_E}`
 // 기존 블록(있으면)을 걷어낸 뒤 </urlset> 앞에 다시 넣는다 — 반복 실행해도 중복되지 않는다.
-sm = sm.replace(new RegExp(`${SM_S}[\\s\\S]*?${SM_E}`), '').replace(new RegExp(`${HG_S}[\\s\\S]*?${HG_E}`), '')
-sm = sm.replace('</urlset>', `${smBlock}\n${hubSmBlock}\n</urlset>`)
+for (const [s, e] of [[SM_S, SM_E], [HG_S, HG_E], [TB_S, TB_E]]) {
+  sm = sm.replace(new RegExp(`${s}[\\s\\S]*?${e}`), '')
+}
+sm = sm.replace('</urlset>', `${smBlock}\n${hubSmBlock}\n${spokeBSmBlock}\n</urlset>`)
 writeFileSync(smPath, sm)
 
-// ── llms.txt: 스포크 6개 + 허브 1개 링크 + 한 줄 설명 ──
+// ── llms.txt: AI 스포크 6개 + 허리통증 허브 1개 + 클러스터 B 스포크 링크 + 한 줄 설명 ──
 const llmsPath = resolve(root, 'public/llms.txt')
 let llms = readFileSync(llmsPath, 'utf8')
 const LL_S = '<!-- ai-spokes:start -->'
 const LL_E = '<!-- ai-spokes:end -->'
 const HL_S = '<!-- topic-hubs:start -->'
 const HL_E = '<!-- topic-hubs:end -->'
+const TB_LS = '<!-- topic-spokes:start -->'
+const TB_LE = '<!-- topic-spokes:end -->'
 const llBlock = `${LL_S}
 ## AI 강의·가이드 (토픽 클러스터 스포크 페이지)
 
@@ -337,15 +354,23 @@ const hlBlock = `${HL_S}
 
 ${hubs.map((h) => `- [${h.title}](${hubUrlOf(h)}) — ${h.summary}`).join('\n')}
 ${HL_E}`
+const spokeBLlBlock = `${TB_LS}
+## 허리통증 근거 — 주제별 근거 글 (토픽 클러스터 B 스포크)
+
+허리통증 근거 허브의 주제별 항목에서 연결되는 논문 근거 글이다. 인스타그램 @prof.kimcook 허리·골반 시리즈의 요약을 웹용으로 옮겼다.
+
+${spokesB.map((sp) => `- [${sp.title}](${urlOf(sp)}) — ${sp.summary}`).join('\n')}
+${TB_LE}`
 if (llms.includes(LL_S)) {
   llms = llms.replace(new RegExp(`${LL_S}[\\s\\S]*?${LL_E}`), llBlock)
 } else {
   llms = llms.trimEnd() + '\n\n' + llBlock + '\n'
 }
-llms = llms.replace(new RegExp(`${HL_S}[\\s\\S]*?${HL_E}`), '').trimEnd() + '\n\n' + hlBlock + '\n'
+llms = llms.replace(new RegExp(`${HL_S}[\\s\\S]*?${HL_E}`), '').replace(new RegExp(`${TB_LS}[\\s\\S]*?${TB_LE}`), '').trimEnd() + '\n\n' + hlBlock + '\n\n' + spokeBLlBlock + '\n'
 writeFileSync(llmsPath, llms)
 
 console.log(`✔ AI spokes: ${spokes.length} pages — ${spokes.map((s) => `/${s.slug}/`).join(', ')}`)
 console.log(`✔ topic hub: ${hubs.length} page — ${hubs.map((h) => `/${h.slug}/`).join(', ')}`)
-console.log(`✔ sitemap.xml: +${spokes.length + hubs.length} urls`)
-console.log(`✔ llms.txt: AI spokes + topic hubs blocks updated`)
+console.log(`✔ topic B spokes: ${spokesB.length} pages — ${spokesB.map((s) => `/${s.slug}/`).join(', ')}`)
+console.log(`✔ sitemap.xml: +${spokes.length + hubs.length + spokesB.length} urls`)
+console.log(`✔ llms.txt: AI spokes + topic hubs + topic B spokes blocks updated`)

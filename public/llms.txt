@@ -225,3 +225,11 @@ Kanghoon Kim, Assistant Professor and Chair of the Department of Physical Therap
 
 - [허리통증 근거 읽기 — 논문으로 보는 요통·허리디스크 운동과 치료](https://skyman200.github.io/profcook/low-back-pain-evidence/) — 요통 연구 73편 이상을 주제별로 모은 허리통증 근거 허브 — 왜 근거를 읽어야 하는지, 주제별 근거(통증교육과 운동·코어 운동과 전기치료·균형과 햄스트링·고관절과 허리), 시리즈 읽는 법, 저자 소개, FAQ 3문항.
 <!-- topic-hubs:end -->
+
+<!-- topic-spokes:start -->
+## 허리통증 근거 — 주제별 근거 글 (토픽 클러스터 B 스포크)
+
+허리통증 근거 허브의 주제별 항목에서 연결되는 논문 근거 글이다. 인스타그램 @prof.kimcook 허리·골반 시리즈의 요약을 웹용으로 옮겼다.
+
+- [운동 전에 설명하면 허리통증이 더 줄까요? — 통증교육과 안정화운동](https://skyman200.github.io/profcook/pain-education-exercise/) — 만성 요통 48명 무작위 대조시험 — 통증교육(PNE)을 더한 안정화운동과 운동만의 비교, 통증 1.0점·장애 1.3점 추가 감소와 한계, 원논문 출처(PLoS One 2026, DOI 10.1371/journal.pone.0355692), FAQ 3문항.
+<!-- topic-spokes:end -->
