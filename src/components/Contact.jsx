@@ -78,6 +78,23 @@ export default function Contact({ contact, profile }) {
             </div>
           </Reveal>
         )}
+
+        {contact.books?.items?.length > 0 && (
+          <Reveal delay={0.26}>
+            <div className="contact__affil">
+              <div className="eyebrow contact__affil-label">{L(contact.books.label)}</div>
+              <ul className="contact__affil-list">
+                {contact.books.items.map((a) => (
+                  <li key={a.url}>
+                    <a href={a.url}>
+                      <span className="contact__affil-name">{L(a.title)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        )}
       </div>
       <footer className="foot">
         <div className="wrap foot__row">

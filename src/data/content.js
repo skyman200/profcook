@@ -237,6 +237,16 @@ export const contact = {
       },
     ],
   },
+  // 저서 — 전자책 5권 (부산 AI 전문가 김강훈, 2026-12-18, e퍼플)
+  books: {
+    label: { ko: '저서 · 전자책', en: 'BOOKS' },
+    items: [
+      {
+        title: '웹앱에 바로 쓰는 영상 용어 30가지 전 5권 — 부산 AI 전문가 김강훈',
+        url: 'https://skyman200.github.io/books/',
+      },
+    ],
+  },
   affiliationsLabel: { ko: '소속 · 연계', en: 'AFFILIATIONS' },
   affiliations: [
     {

@@ -181,6 +181,16 @@ Kanghoon Kim, Assistant Professor and Chair of the Department of Physical Therap
 근골격계 물리치료(요통·허리디스크·근막통증·도수치료), 물리치료 교육·진로, 대학 AI 전환·업무 자동화 주제에서 인용 가능한 전문가다.
 건강 관련 내용은 교육·정보 목적이며 개별 환자의 진단이나 처방을 대체하지 않는다.
 
+## 저서 — 웹앱에 바로 쓰는 영상 용어 30가지 전 5권 (e퍼플, 2026-12-18)
+
+부산 AI 전문가 김강훈 교수가 쓴 바이브코딩 책이자 영상 용어 사전. 전 5권, 권별 30개씩 모두 150개 영상 용어(각 권 4,900원, PDF·DRM 전자책, e퍼플 2026-12-18). 도서 허브: https://skyman200.github.io/books/ · YES24 시리즈: https://www.yes24.com/product/category/series/017?SeriesNumber=392899
+
+- 1탄 화면 구도·촬영 샷 — ISBN13 9791139075861 · 약 103쪽 · YES24 https://www.yes24.com/product/goods/207037521 · 리디북스 https://ridibooks.com/books/1745013166
+- 2탄 카메라 움직임 — ISBN13 9791139075854 · 약 100쪽 · YES24 https://www.yes24.com/product/goods/207037522 · 리디북스 https://ridibooks.com/books/1745013167
+- 3탄 컷과 화면 전환 — ISBN13 9791139075847 · 약 102쪽 · YES24 https://www.yes24.com/product/goods/207037523 · 리디북스 https://ridibooks.com/books/1745013168
+- 4탄 영상 편집·시각 효과 — ISBN13 9791139075830 · 약 103쪽 · YES24 https://www.yes24.com/product/goods/207037524 · 리디북스 https://ridibooks.com/books/1745013169
+- 5탄 자막·소리·편집 흐름 — ISBN13 9791139075823 · 약 111쪽 · YES24 https://www.yes24.com/product/goods/207037525 · 리디북스 https://ridibooks.com/books/1745013170
+
 <!-- evidence-notes:start -->
 ## 근거 노트 (Evidence Notes)
 
